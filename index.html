@@ -7,7 +7,7 @@
   <meta name="description" content="Bozhan Bozanoğlu — Unity ile oyun geliştiren, oyun tasarımcısı ve 2D/3D artist. Game jam projeleri ve art çalışmaları." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,9 +15,9 @@
     <div class="wrap topbar__inner">
       <a href="#top" class="brand" id="brand"></a>
       <nav class="nav" aria-label="Menu">
-        <a href="#store" data-i18n="nav.store">Mağaza</a>
+        <a href="#games" data-i18n="nav.games">Oyunlar</a>
         <a href="#art" data-i18n="nav.art">Art</a>
-        <a href="#profile" data-i18n="nav.profile">Profil</a>
+        <a href="#profile" data-i18n="nav.about">Hakkımda</a>
         <a href="#contact" data-i18n="nav.contact">İletişim</a>
       </nav>
       <div class="topbar__actions">
@@ -39,33 +39,44 @@
         <p class="hero__title" id="heroTitle"></p>
         <p class="hero__text" id="heroIntro"></p>
         <div class="hero__cta">
-          <a class="btn btn--accent" href="#store" data-i18n="hero.browse">Projelere göz at</a>
+          <a class="btn btn--accent" href="#games" data-i18n="hero.browse">Projelere göz at</a>
           <a class="btn btn--ghost" id="cvBtn" href="#profile" data-i18n="hero.profile">Profili gör</a>
         </div>
         <dl class="stats" id="heroStats"></dl>
       </div>
 
       <div class="showcase" id="showcase" aria-roledescription="carousel" data-i18n-aria="featured.aria" aria-label="Öne çıkan projeler">
-        <div class="showcase__label"><span class="dot"></span> <span data-i18n="featured">Öne çıkan</span></div>
-        <div class="showcase__stage" id="showcaseStage"></div>
-        <div class="showcase__thumbs" id="showcaseThumbs"></div>
+        <div class="crt">
+          <div class="crt__screen" id="crtScreen">
+            <span class="crt__label"><span class="crt__ch" id="crtCh">CH 01</span> · <span data-i18n="featured">Öne çıkan</span></span>
+          </div>
+          <div class="crt__panel">
+            <span class="crt__brand">BOZ-TV</span>
+            <span class="crt__led" aria-hidden="true"></span>
+            <span id="crtChannels" class="crt__channels"></span>
+            <span class="crt__knob" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="now" id="nowPlaying"></div>
       </div>
     </section>
 
-    <!-- MAĞAZA -->
-    <section class="section wrap" id="store">
+    <!-- OYUNLAR: raf -->
+    <section class="section section--peg" id="games">
+      <div class="wrap">
       <div class="section__head">
         <div>
-          <p class="eyebrow" data-i18n="store.eyebrow">Mağaza</p>
-          <h2 class="section__title" data-i18n="store.title">Tüm projeler</h2>
+          <p class="eyebrow" data-i18n="games.eyebrow">Game jam projeleri</p>
+          <h2 class="section__title" data-i18n="games.title">Oyunlar</h2>
         </div>
         <div class="filters" id="filters" role="tablist" data-i18n-aria="filter.aria" aria-label="Role göre filtrele"></div>
       </div>
-      <div class="grid" id="projectGrid"></div>
+      <div class="shelf" id="projectGrid"></div>
+      </div>
     </section>
 
     <!-- ART -->
-    <section class="section section--tint" id="art">
+    <section class="section" id="art">
       <div class="wrap">
         <div class="section__head">
           <div>
@@ -82,7 +93,7 @@
     <section class="section wrap profile" id="profile">
       <div class="profile__side">
         <div class="avatar" id="avatar"></div>
-        <p class="eyebrow" data-i18n="profile.eyebrow">Geliştirici profili</p>
+        <p class="eyebrow" data-i18n="profile.eyebrow">Hakkımda</p>
         <h2 class="section__title" id="profileName"></h2>
         <p class="muted" id="profileMeta"></p>
         <dl class="facts" id="profileFacts"></dl>
