@@ -55,8 +55,7 @@ window.PORTFOLIO = {
       itch: "https://boz-bey.itch.io",
       github: "https://github.com/bozbey36",
       linkedin: "https://www.linkedin.com/in/bozhan-bozano%C4%9Flu-0aa159298/"
-    },
-    cv: "assets/Bozhan-Bozanoglu-CV.pdf"
+    }
   },
 
   // Filtre anahtarları — etiketleri app.js içindeki çeviri tablosunda

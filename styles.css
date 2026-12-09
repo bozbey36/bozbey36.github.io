@@ -22,8 +22,8 @@
   --plank: #4a3726;
   --plank-top: #6b5038;
   --crt: #2a2620;
-  --contact-bg: #1d1a15;
-  --contact-ink: #f3ede1;
+  --contact-bg: #d23e25;
+  --contact-ink: #fff8ee;
 
   --radius: 10px;
   --radius-sm: 6px;
@@ -57,8 +57,8 @@
   --plank: #3a2b1e;
   --plank-top: #574130;
   --crt: #2e2a24;
-  --contact-bg: #f3ede1;
-  --contact-ink: #15130f;
+  --contact-bg: #b8341e;
+  --contact-ink: #fff8ee;
   --hard: 4px 4px 0 #000;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
@@ -483,20 +483,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skill-group li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--accent); }
 
 /* ---------- İletişim ---------- */
-.contact { background: var(--contact-bg); color: var(--contact-ink); padding-top: clamp(72px, 10vw, 136px); }
-.contact__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: end; }
-.contact__title { margin: 0; font: 900 clamp(48px, 7.5vw, 104px)/.9 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
-.contact__links { display: flex; flex-direction: column; }
-.contact__link {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 18px 0;
-  border-bottom: 2px dashed color-mix(in srgb, var(--contact-ink) 22%, transparent);
-  font: 700 20px/1 var(--f-display);
-  transition: padding .2s, color .2s;
+.contact { position: relative; background: var(--contact-bg); color: var(--contact-ink); padding-top: clamp(96px, 11vw, 152px); }
+.contact::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 14px;
+  background: repeating-linear-gradient(90deg, var(--bg) 0 24px, transparent 24px 48px);
 }
-.contact__link:first-child { border-top: 2px dashed color-mix(in srgb, var(--contact-ink) 22%, transparent); }
-.contact__link small { font: 400 11px/1 var(--f-px); text-transform: uppercase; opacity: .6; }
-.contact__link:hover { padding-left: 10px; color: var(--accent); }
+.contact__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+.contact .eyebrow--light { color: color-mix(in srgb, var(--contact-ink) 78%, transparent); }
+.contact__title { margin: 0; font: 900 clamp(52px, 8vw, 116px)/.88 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.contact__lede { margin: 24px 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; }
+
+/* Kart: temadan bağımsız krem etiket */
+.contact__card {
+  --ink: #1d1a15; --ink-3: #6f6658; --bg: #f3ede1; --accent: #d23e25; --accent-ink: #fff; --hard: 4px 4px 0 #1d1a15;
+  background: #fffdf8; color: var(--ink);
+  border: 3px solid #1d1a15; border-radius: 14px;
+  box-shadow: 10px 10px 0 #1d1a15;
+  padding: clamp(24px, 3vw, 36px);
+  transform: rotate(-1.2deg);
+}
+.contact__label { margin: 0 0 10px; font-size: 11px; color: var(--ink-3); }
+.contact__mail {
+  display: block; overflow-wrap: anywhere;
+  font: 800 clamp(24px, 2.6vw, 34px)/1.15 var(--f-display); font-stretch: 85%;
+  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+}
+.contact__mail:hover { color: var(--accent); }
+.contact__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 28px; padding-bottom: 28px; border-bottom: 2px dashed #d8cdb8; }
+.contact__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.contact__link {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px 14px 12px; border: 2px solid var(--ink); border-radius: var(--radius-sm);
+  background: #f3ede1;
+  transition: transform .12s, box-shadow .12s, background .15s;
+}
+.contact__link small { font: 400 10px/1 var(--f-px); text-transform: uppercase; color: var(--ink-3); }
+.contact__link span { font: 800 18px/1 var(--f-display); }
+.contact__link i { font-style: normal; color: var(--accent); }
+.contact__link:hover { transform: translate(-2px, -2px); box-shadow: var(--hard); background: #f6c343; }
 .footer {
   display: flex; justify-content: space-between;
   margin-top: clamp(64px, 8vw, 112px); padding-top: 24px; padding-bottom: 32px;
@@ -609,6 +634,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .profile { grid-template-columns: 1fr; }
   .profile__side { position: static; }
   .contact__inner { grid-template-columns: 1fr; }
+  .contact__card { transform: none; box-shadow: 6px 6px 0 #1d1a15; }
   .proj__body { grid-template-columns: 1fr; }
   .receipt { position: static; }
   .collection__head { grid-template-columns: 1fr; gap: 10px; }
@@ -631,6 +657,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .proj__gallery { grid-template-columns: 1fr 1fr; }
   .crt { padding: 10px 10px 0; border-radius: 20px; }
   .crt__knob { display: none; }
+  .contact__links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .contact__link { padding: 12px 10px 10px; }
+  .contact__link span { font-size: 15px; }
+  .contact__link i { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

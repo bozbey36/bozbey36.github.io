@@ -33,7 +33,6 @@
     "available": { tr: "İş tekliflerine açık", en: "Open to work" },
     "hero.browse": { tr: "Projelere göz at", en: "Browse projects" },
     "hero.profile": { tr: "Profili gör", en: "View profile" },
-    "hero.cv": { tr: "CV indir", en: "Download CV" },
     "featured": { tr: "Öne çıkan", en: "Featured" },
     "featured.aria": { tr: "Öne çıkan projeler", en: "Featured projects" },
     "games.eyebrow": { tr: "Game jam projeleri", en: "Game jam projects" },
@@ -56,8 +55,11 @@
     "contact.games": { tr: "Oyunlar", en: "Games" },
     "contact.profile": { tr: "Profil", en: "Profile" },
     "contact.code": { tr: "Kod", en: "Code" },
-    "contact.cv": { tr: "PDF indir", en: "PDF download" },
-    "cv.note": { tr: "", en: " (Turkish)" },
+    "contact.lede": { tr: "Staj, iş ya da bir jam takımı için tek bir mesaj yeter.", en: "Internship, job or a jam team: one message is all it takes." },
+    "contact.send": { tr: "E-posta gönder", en: "Send an email" },
+    "contact.copy": { tr: "Kopyala", en: "Copy" },
+    "contact.copied": { tr: "Kopyalandı ✓", en: "Copied ✓" },
+    "contact.elsewhere": { tr: "Diğer adresler", en: "Find me on" },
     "m.about": { tr: "Oyun hakkında", en: "About the game" },
     "m.contrib": { tr: "Benim katkım", en: "My contribution" },
     "m.process": { tr: "Süreç ve öğrendiklerim", en: "Process & takeaways" },
@@ -139,10 +141,6 @@
   $("#heroTitle").innerHTML = `${esc(L(P.title))}${P.subtitle ? `<span class="hero__sub">${esc(L(P.subtitle))}</span>` : ""}`;
   $("#heroIntro").textContent = L(P.intro);
   $("#heroStats").innerHTML = P.stats.map((s) => `<div><dt>${esc(L(s.label))}</dt><dd>${esc(L(s.value))}</dd></div>`).join("");
-  if (P.cv) {
-    const b = $("#cvBtn");
-    b.href = P.cv; b.textContent = t("hero.cv"); b.setAttribute("download", "");
-  }
 
   /* ---------- Öne çıkan: CRT televizyon ---------- */
   const featured = D.projects.filter((p) => p.featured);
@@ -267,17 +265,24 @@
 
   /* ---------- İletişim ---------- */
   const K = P.links;
+  const mail = $("#contactMail");
+  mail.href = `mailto:${K.email}`; mail.textContent = K.email;
+  $("#contactSend").href = `mailto:${K.email}`;
+  const copyBtn = $("#contactCopy");
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(K.email); } catch { return; }
+    copyBtn.textContent = t("contact.copied");
+    setTimeout(() => { copyBtn.textContent = t("contact.copy"); }, 2000);
+  });
   const contact = [
-    K.email && [t("contact.email"), `mailto:${K.email}`, K.email],
     K.itch && ["itch.io", K.itch, t("contact.games")],
     K.linkedin && ["LinkedIn", K.linkedin, t("contact.profile")],
     K.artstation && ["ArtStation", K.artstation, "Art"],
-    K.github && ["GitHub", K.github, t("contact.code")],
-    P.cv && ["CV", P.cv, t("contact.cv") + t("cv.note")]
+    K.github && ["GitHub", K.github, t("contact.code")]
   ].filter(Boolean);
   $("#contactLinks").innerHTML = contact.map(([n, h, s]) => `
-    <a class="contact__link" href="${esc(h)}" ${h.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} ${n === "CV" ? "download" : ""}>
-      <span>${esc(n)}</span><small>${esc(s)} ↗</small></a>`).join("");
+    <a class="contact__link" href="${esc(h)}" target="_blank" rel="noopener">
+      <small>${esc(s)}</small><span>${esc(n)} <i aria-hidden="true">↗</i></span></a>`).join("");
   $("#footerName").textContent = `${P.name} — ${L(P.title)}`;
   $("#year").textContent = new Date().getFullYear();
 

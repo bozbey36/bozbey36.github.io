@@ -107,11 +107,21 @@
     <!-- İLETİŞİM -->
     <section class="contact" id="contact">
       <div class="wrap contact__inner">
-        <div>
+        <div class="contact__lead">
           <p class="eyebrow eyebrow--light" data-i18n="nav.contact">İletişim</p>
           <h2 class="contact__title" data-i18n="contact.title">Birlikte bir şey<br />yapalım.</h2>
+          <p class="contact__lede" data-i18n="contact.lede">Staj, iş ya da bir jam takımı için tek bir mesaj yeter.</p>
         </div>
-        <div class="contact__links" id="contactLinks"></div>
+        <div class="contact__card">
+          <p class="contact__label px" data-i18n="contact.email">E-posta</p>
+          <a class="contact__mail" id="contactMail" href="#"></a>
+          <div class="contact__actions">
+            <a class="btn btn--accent" id="contactSend" href="#" data-i18n="contact.send">E-posta gönder</a>
+            <button class="btn btn--ghost" id="contactCopy" type="button" data-i18n="contact.copy">Kopyala</button>
+          </div>
+          <p class="contact__label px" data-i18n="contact.elsewhere">Diğer adresler</p>
+          <div class="contact__links" id="contactLinks"></div>
+        </div>
       </div>
       <div class="wrap footer">
         <span id="footerName"></span>
@@ -120,7 +130,7 @@
     </section>
   </main>
 
-  <!-- PROJE MAĞAZA SAYFASI (modal) -->
+  <!-- Proje penceresi (modal) -->
   <dialog class="modal" id="modal" aria-labelledby="modalTitle">
     <div class="modal__inner" id="modalBody"></div>
   </dialog>
