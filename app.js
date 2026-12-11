@@ -143,7 +143,10 @@
   /* ---------- Oyunlar: her oyun bir satır ---------- */
   $("#projectGrid").innerHTML = D.projects.map((p, i) => `
     <article class="project" data-roles="${esc(p.roles.join("|"))}">
-      <button class="project__media" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">${cover(p, "fill")}</button>
+      <div class="project__display">
+        <button class="project__media" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">${cover(p, "fill")}</button>
+        ${L(p.duration) || L(p.year) ? `<span class="pricetag" aria-hidden="true"><small>${esc(L(p.duration) ? t("s.duration") : "Jam")}</small>${esc(L(p.duration) || L(p.year))}</span>` : ""}
+      </div>
       <div class="project__body">
         <p class="status"><span class="project__num">${String(i + 1).padStart(2, "0")}</span>${meta(p.status, p.year, p.duration, p.team)}</p>
         <h3 class="project__title" lang="en">${esc(L(p.title))}</h3>
@@ -274,13 +277,15 @@
             <div class="receipt__shop" lang="en">${esc(L(p.title))}</div>
             <div class="receipt__sub">${esc(t("r.sub"))}${p.year ? " · " + esc(L(p.year)) : ""}</div>
           </div>
-          <dl class="receipt__rows">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <dl class="receipt__rows">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><span class="fill" aria-hidden="true"></span><dd>${esc(v)}</dd></div>`).join("")}</dl>
           ${L(p.highlight) ? `<p class="receipt__note">★ ${esc(L(p.highlight))} ★</p>` : ""}
           <div class="receipt__actions">
             ${l.play ? `<a class="btn btn--accent" href="${esc(l.play)}" target="_blank" rel="noopener">${esc(t("m.play"))}</a>` : `<span class="btn btn--accent" aria-disabled="true">${esc(t("m.soon"))}</span>`}
             ${l.trailer ? `<a class="btn btn--ghost" href="${esc(l.trailer)}" target="_blank" rel="noopener">${esc(t("m.trailer"))}</a>` : ""}
             ${l.source ? `<a class="btn btn--ghost" href="${esc(l.source)}" target="_blank" rel="noopener">${esc(t("m.source"))}</a>` : ""}
           </div>
+          <p class="receipt__thanks">${esc(t("r.thanks"))}</p>
+          <div class="receipt__barcode" aria-hidden="true"></div>
         </aside>
       </div>`;
     if (!modal.open) modal.showModal();
