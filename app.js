@@ -28,7 +28,6 @@
     "nav.about": { tr: "Hakkımda", en: "About" },
     "nav.contact": { tr: "İletişim", en: "Contact" },
     "nav.cta": { tr: "İletişime geç", en: "Get in touch" },
-    "theme": { tr: "Temayı değiştir", en: "Toggle theme" },
     "lang.switch": { tr: "Switch to English", en: "Türkçeye geç" },
     "available": { tr: "İş tekliflerine açık", en: "Open to work" },
     "hero.browse": { tr: "Projelere göz at", en: "Browse projects" },
@@ -112,7 +111,7 @@
   function cover(item, size = "", src) {
     const img = src ?? item.cover;
     const title = L(item.title);
-    const cls = ["cover", size && size.split(" ").map((s) => (s === "fill" ? s : "cover--" + s)).join(" "), item.pixel && img === item.cover ? "cover--pixel" : ""]
+    const cls = ["cover", size && size.split(" ").map((s) => "cover--" + s).join(" "), item.pixel && img === item.cover ? "cover--pixel" : ""]
       .filter(Boolean).join(" ");
     return `<div class="${cls}" style="--c:${esc(item.color || "#2f5bff")}">
       ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy"${item.fallback && img === item.cover
@@ -122,15 +121,6 @@
   }
   const roleTags = (p) => p.roles.map((r) => `<span class="tag tag--role">${esc(t("role." + r))}</span>`).join("");
   const genreTags = (p, n) => (n ? p.genre.slice(0, n) : p.genre).map((g) => `<span class="tag">${esc(L(g))}</span>`).join("");
-
-  /* ---------- Tema ---------- */
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved) root.dataset.theme = saved;
-  $("#themeToggle").addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("theme", root.dataset.theme);
-  });
 
   /* ---------- Hero ---------- */
   document.title = `${P.name} · ${L(P.title)}`;
@@ -142,75 +132,30 @@
   $("#heroIntro").textContent = L(P.intro);
   $("#heroStats").innerHTML = P.stats.map((s) => `<div><dt>${esc(L(s.label))}</dt><dd>${esc(L(s.value))}</dd></div>`).join("");
 
-  /* ---------- Öne çıkan: CRT televizyon ---------- */
-  const featured = D.projects.filter((p) => p.featured);
-  const screen = $("#crtScreen");
-  const channels = $("#crtChannels");
-  const now = $("#nowPlaying");
-  const showcase = $("#showcase");
-  const SLIDE_MS = 6500;
-  const chName = (i) => "CH " + String(i + 1).padStart(2, "0");
+  /* ---------- Hero: öne çıkan oyunlar, ilk ekranda büyük ---------- */
+  const heroGames = [...D.projects.filter((p) => p.featured), ...D.projects.filter((p) => !p.featured)].slice(0, 3);
+  $("#heroWork").innerHTML = heroGames.map((p, i) => `
+    <button class="work ${i === 0 ? "work--lead" : ""}" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">
+      ${cover(p, "fill")}
+      <span class="work__label"><span lang="en">${esc(L(p.title))}</span><span class="work__role">${meta(p.myRole)}</span></span>
+    </button>`).join("");
 
-  screen.insertAdjacentHTML("beforeend", featured.map((p, i) => `
-    <button class="screen ${i === 0 ? "is-active" : ""}" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">${cover(p)}</button>`).join(""));
-
-  channels.innerHTML = featured.length > 1 ? featured.map((p, i) => `
-    <button class="ch ${i === 0 ? "is-active" : ""}" data-go="${i}" aria-label="${esc(L(p.title))}">${chName(i)}</button>`).join("") : "";
-
-  now.innerHTML = featured.map((p, i) => `
-    <div class="now__item ${i === 0 ? "is-active" : ""}">
-      <div>
-        <h3 class="now__title" lang="en">${esc(L(p.title))}</h3>
-        <p class="now__tagline">${esc(L(p.tagline))}</p>
-        <div class="tags">${roleTags(p)}${genreTags(p, 2)}</div>
-      </div>
-      <div class="now__side">
-        ${L(p.highlight) ? `<span class="sticker sticker--inline">★ ${esc(L(p.highlight))}</span>` : `<span class="status">${meta(p.myRole)}</span>`}
-        <button class="btn btn--accent btn--sm" data-open="${esc(p.id)}">${esc(t("view"))} →</button>
-      </div>
-    </div>`).join("");
-
-  let cur = 0, timer;
-  function go(i) {
-    cur = (i + featured.length) % featured.length;
-    screen.querySelectorAll(".screen").forEach((s, k) => s.classList.toggle("is-active", k === cur));
-    now.querySelectorAll(".now__item").forEach((s, k) => s.classList.toggle("is-active", k === cur));
-    channels.querySelectorAll(".ch").forEach((c, k) => c.classList.toggle("is-active", k === cur));
-    $("#crtCh").textContent = chName(cur);
-    restart();
-  }
-  function restart() {
-    clearInterval(timer);
-    if (featured.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      timer = setInterval(() => go(cur + 1), SLIDE_MS);
-  }
-  channels.addEventListener("click", (e) => { const c = e.target.closest("[data-go]"); if (c) go(+c.dataset.go); });
-  showcase.addEventListener("mouseenter", () => clearInterval(timer));
-  showcase.addEventListener("mouseleave", restart);
-  restart();
-
-  /* ---------- Oyunlar: raftaki kutular ---------- */
-  const initialsMark = initials(P.name);
-  $("#projectGrid").innerHTML = D.projects.map((p) => `
-    <div class="slot" data-roles="${esc(p.roles.join("|"))}">
-      <button class="box" data-open="${esc(p.id)}" style="--c:${esc(p.color || "#d23e25")}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">
-        <span class="box__band"><span>${meta(p.platform, p.engine)}</span><span class="box__mark">${esc(initialsMark)}</span></span>
-        <span class="box__art">${cover(p, "sm")}</span>
-        <span class="box__title" lang="en">${esc(L(p.title))}</span>
-        ${L(p.highlight) ? `<span class="sticker">★<br />${esc(L(p.highlight))}</span>` : ""}
-      </button>
-      <div class="plank" aria-hidden="true"></div>
-      <div class="tagcard">
-        <span class="status">${meta(p.status, p.year, p.duration)}</span>
-        <h3 class="tagcard__title" lang="en">${esc(L(p.title))}</h3>
-        <p class="tagcard__tagline">${esc(L(p.tagline))}</p>
-        <div class="tags">${roleTags(p)}${genreTags(p, 2)}</div>
-        <div class="tagcard__foot">
-          <span>${meta(p.myRole)}</span>
-          <button class="tagcard__cta" data-open="${esc(p.id)}">${esc(t("view"))} <span aria-hidden="true">→</span></button>
+  /* ---------- Oyunlar: her oyun bir satır ---------- */
+  $("#projectGrid").innerHTML = D.projects.map((p, i) => `
+    <article class="project" data-roles="${esc(p.roles.join("|"))}">
+      <button class="project__media" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">${cover(p, "fill")}</button>
+      <div class="project__body">
+        <p class="status"><span class="project__num">${String(i + 1).padStart(2, "0")}</span>${meta(p.status, p.year, p.duration, p.team)}</p>
+        <h3 class="project__title" lang="en">${esc(L(p.title))}</h3>
+        <p class="project__tagline">${esc(L(p.tagline))}</p>
+        <div class="tags">${L(p.highlight) ? `<span class="tag tag--win">★ ${esc(L(p.highlight))}</span>` : ""}${roleTags(p)}${genreTags(p, 2)}</div>
+        <p class="project__role"><span>${esc(t("s.role"))}</span>${meta(p.myRole)}</p>
+        <div class="project__actions">
+          <button class="btn btn--accent btn--sm" data-open="${esc(p.id)}">${esc(t("view"))} <span aria-hidden="true">→</span></button>
+          ${p.links?.play ? `<a class="btn btn--ghost btn--sm" href="${esc(p.links.play)}" target="_blank" rel="noopener">${esc(t("m.play"))}</a>` : ""}
         </div>
       </div>
-    </div>`).join("");
+    </article>`).join("");
 
   const filters = $("#filters");
   filters.innerHTML = [["all", D.projects.length], ...D.roles.map((r) => [r, D.projects.filter((p) => p.roles.includes(r)).length])]
@@ -246,7 +191,6 @@
           <button class="tile" data-art="${esc(col.id)}" data-i="${i}" aria-label="${esc(cap)}">
             <img src="${esc(im.src)}" alt="${esc(cap)}" loading="lazy" />
             ${i === shown.length - 1 && extra > 0 ? `<span class="tile__more">+${extra}</span>` : ""}
-            ${L(im.caption) ? `<span class="tile__cap">${esc(L(im.caption))}</span>` : ""}
           </button>`;
         }).join("")}
       </div>
@@ -330,14 +274,13 @@
             <div class="receipt__shop" lang="en">${esc(L(p.title))}</div>
             <div class="receipt__sub">${esc(t("r.sub"))}${p.year ? " · " + esc(L(p.year)) : ""}</div>
           </div>
-          <dl class="receipt__rows">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><span class="fill"></span><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <dl class="receipt__rows">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           ${L(p.highlight) ? `<p class="receipt__note">★ ${esc(L(p.highlight))} ★</p>` : ""}
           <div class="receipt__actions">
             ${l.play ? `<a class="btn btn--accent" href="${esc(l.play)}" target="_blank" rel="noopener">${esc(t("m.play"))}</a>` : `<span class="btn btn--accent" aria-disabled="true">${esc(t("m.soon"))}</span>`}
             ${l.trailer ? `<a class="btn btn--ghost" href="${esc(l.trailer)}" target="_blank" rel="noopener">${esc(t("m.trailer"))}</a>` : ""}
             ${l.source ? `<a class="btn btn--ghost" href="${esc(l.source)}" target="_blank" rel="noopener">${esc(t("m.source"))}</a>` : ""}
           </div>
-          <div class="receipt__barcode" aria-hidden="true"></div>
         </aside>
       </div>`;
     if (!modal.open) modal.showModal();
