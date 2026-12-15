@@ -175,7 +175,7 @@ window.PORTFOLIO = {
       status: { tr: "Yayında", en: "Released" },
       jam: "First Class Game Jam",
       color: "#3B8580",
-      cover: "assets/games/robutton/hurdalik.webp",
+      cover: "assets/games/robutton/orman.webp",
       screens: [
         "assets/games/robutton/menu.webp",
         "assets/games/robutton/hurdalik.webp",

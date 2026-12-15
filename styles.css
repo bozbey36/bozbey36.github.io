@@ -219,6 +219,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .work--lead .work__label { font-size: 26px; padding: 56px 20px 18px; }
 .work__role { font: 500 11px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--ink-2); text-align: right; }
+.work:not(.work--lead) .work__role { display: none; }   /* küçük karelerde başlıkla çakışıyor; rol detayda ve oyun listesinde var */
 
 /* Hero girişi: yükleme anında bir kez */
 [data-enter] > * { animation: enter .8s var(--ease) both; }
