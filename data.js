@@ -128,7 +128,7 @@ window.PORTFOLIO = {
       status: { tr: "Yayında", en: "Released" },
       jam: { tr: "Fakülte game jam'i (yarışmasız)", en: "Faculty game jam (non-competitive)" },
       color: "#5B2A86",
-      cover: "assets/games/cyberpunch/shot2.jpg",
+      cover: "assets/games/cyberpunch/shot4.jpg",
       screens: [
         "assets/games/cyberpunch/shot1.jpg",
         "assets/games/cyberpunch/shot2.jpg",
