@@ -22,6 +22,10 @@ window.PORTFOLIO = {
         en: "I love shipping something playable in a short time at game jams. Sometimes as a programmer, sometimes as a level designer, sometimes as a pixel artist — I take on whatever the team needs."
       },
       {
+        tr: "Robutton ile First Class Game Jam'i birincilikle bitirdik. Programcısı ve level designer'ı olduğum 3D aksiyon-bulmaca oyunu Versatil ise Kingdom Jam'de özel jüri ödülü aldı.",
+        en: "Robutton won first place at First Class Game Jam. Versatil, a 3D action-puzzle game where I was the programmer and level designer, received a special jury award at Kingdom Jam."
+      },
+      {
         tr: "Art tarafında Aseprite ve Krita ile 2D karakter, prop ve animasyon; Blender, ZBrush ve Maya ile 3D modelleme yapıyorum. Ekip çalışmasına hızlı uyum sağlayan, sorumluluk alan ve öğrenmeye açık biriyim.",
         en: "On the art side, I make 2D characters, props and animation with Aseprite and Krita, and 3D models with Blender, ZBrush and Maya. I adapt quickly to teams, take ownership, and I'm always eager to learn."
       }
@@ -47,7 +51,7 @@ window.PORTFOLIO = {
     ],
     stats: [
       { value: "4", label: { tr: "Game jam oyunu", en: "Game jam games" } },
-      { value: { tr: "1.", en: "1st" }, label: "First Class Game Jam" },
+      { value: "2", label: { tr: "Jam ödülü", en: "Jam awards" } },
       { value: "2D+3D", label: { tr: "Art üretimi", en: "Art production" } }
     ],
     links: {
