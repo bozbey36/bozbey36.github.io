@@ -46,7 +46,7 @@ window.PORTFOLIO = {
       }
     ],
     stats: [
-      { value: "3", label: { tr: "Game jam oyunu", en: "Game jam games" } },
+      { value: "4", label: { tr: "Game jam oyunu", en: "Game jam games" } },
       { value: { tr: "1.", en: "1st" }, label: "First Class Game Jam" },
       { value: "2D+3D", label: { tr: "Art üretimi", en: "Art production" } }
     ],
@@ -62,6 +62,52 @@ window.PORTFOLIO = {
   roles: ["dev", "design", "art"],
 
   projects: [
+    {
+      id: "versatil",
+      title: "Versatil",
+      tagline: {
+        tr: "Steampunk aksiyon-bulmaca. Minicik bir simyacı ve ruhu, dev bir atölyede.",
+        en: "Steampunk action-puzzle. A tiny alchemist and his spirit in a giant workshop."
+      },
+      featured: true,
+      year: "2026",
+      genre: ["Hack and Slash", { tr: "Bulmaca", en: "Puzzle" }, "3D", "Steampunk"],
+      roles: ["dev", "design"],
+      platform: "Windows",
+      engine: "Unity 6",
+      tools: ["Unity", "C#"],
+      team: { tr: "3 kişi", en: "3 people" },
+      duration: { tr: "48 saat", en: "48 hours" },
+      myRole: "Programmer & Level Designer",
+      status: { tr: "Yayında", en: "Released" },
+      jam: "GDND x EMU ACM — Kingdom Jam",
+      color: "#8a5a1f",
+      cover: "assets/games/versatil/cover.webp",
+      screens: [
+        "assets/games/versatil/cover.webp",
+        "assets/games/versatil/shot1.jpg",
+        "assets/games/versatil/shot6.jpg",
+        "assets/games/versatil/shot3.jpg",
+        "assets/games/versatil/shot5.jpg",
+        "assets/games/versatil/shot4.jpg",
+        "assets/games/versatil/shot2.jpg"
+      ],
+      video: "",
+      description: {
+        tr: "Gururlu bir Viktorya dönemi simyacısı olan Alistair, kendi büyüme iksirini berbat eder ve on santime küçülür. Atölyesi dev bir arenaya, kurmalı oyuncakları düşmana dönüşür. Gerçek boyunu hatırlayan tek şey, yıllarca kavanozda tuttuğu küçük ruh Versatil'dir. Birlikte savaşır, bağı canlı tutar ve eski boyuna dönmeye çalışırsın. Hafif ve ağır saldırı, parry, kilitlenme, dash ve iki yetenekli üçüncü şahıs dövüş; yetenekler Versatil'in takımyıldızından seçilir.",
+        en: "Alistair, a proud Victorian alchemist, botched his own growth potion. Now he is ten centimetres tall, his workshop is a giant arena, and his wind-up toys want him gone. The only thing that remembers his true size is Versatil, the little spirit he kept in a jar for years. Fight together, keep the bond alive, and grow back to full size. Third-person combat with light and heavy attacks, parry, lock-on, dash and two skills picked from Versatil's constellation."
+      },
+      contributions: [
+        { tr: "Oyunun bütün programlaması: dövüş, parry ve kilitlenme, Versatil'in yetenekleri, takımyıldız ekranı, HUD ve diyaloglar", en: "All of the game's programming: combat, parry and lock-on, Versatil's skills, the constellation screen, HUD and dialogue" },
+        { tr: "Level tasarımında bulmacalar", en: "The puzzles in the level design" }
+      ],
+      process: {
+        tr: "Bir game jam için oldukça büyük scope'lu bir oyundu ve 48 saate yetiştirmek zorladı. Level design tarafında iyi bir iş çıkaramadığımı gördüm; bir sonraki projede üzerine en çok çalışmak istediğim şey bu. Jam'i 5. olarak bitirdik ve jürilerden biri oyuna özel jüri ödülü verdi.",
+        en: "It had a big scope for a game jam, and getting it done in 48 hours was hard. I learned that my level design wasn't good yet; that's what I most want to work on next. We finished the jam 5th, and one of the judges gave the game a special jury award."
+      },
+      links: { play: "https://boz-bey.itch.io/versatil", trailer: "", source: "" },
+      highlight: { tr: "Özel jüri ödülü", en: "Special jury award" }
+    },
     {
       id: "cyberpunch",
       title: "CyberPunch: Glitchrunners",
@@ -164,7 +210,7 @@ window.PORTFOLIO = {
       engine: "Unity",
       tools: ["Unity", "C#", "Visual Studio"],
       team: { tr: "3 kişi", en: "3 people" },
-      duration: "",
+      duration: { tr: "48 saat", en: "48 hours" },
       myRole: "Programmer & Level Designer",
       status: { tr: "Yayında", en: "Released" },
       jam: { tr: "EMU Halloween Game Jam (yarışmasız)", en: "EMU Halloween Game Jam (non-competitive)" },
