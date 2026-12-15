@@ -11,7 +11,7 @@ window.PORTFOLIO = {
     title: "Game Developer & Designer",
     subtitle: "Unity · Pixel Art · 3D",
     available: true, // "İş tekliflerine açık" rozeti
-    avatar: "", // örn. "assets/foto.jpg"
+    avatar: "assets/profile.jpg",
     intro: {
       tr: "Unity ile oyun geliştiren, oyun tasarımı yapan ve art tarafında da üreten bir geliştiriciyim. Kod yazarken de çizerken de aynı soruyu soruyorum: bu, oyuncuya iyi hissettiriyor mu?",
       en: "I build games in Unity, design them, and make art for them too. Whether I'm writing code or drawing, I ask the same question: does this feel good to the player?"
@@ -46,7 +46,7 @@ window.PORTFOLIO = {
       },
       {
         name: { tr: "Art", en: "Art" },
-        items: ["Aseprite (pixel art)", "Krita", { tr: "2D animasyon", en: "2D animation" }, "Blender", "ZBrush", "Autodesk Maya"]
+        items: ["Aseprite", "Krita", { tr: "2D animasyon", en: "2D animation" }, "Blender", "ZBrush", "Autodesk Maya"]
       }
     ],
     stats: [
@@ -163,7 +163,7 @@ window.PORTFOLIO = {
       title: "Robutton",
       tagline: { tr: "2D platformer. Butonunu bul.", en: "2D platformer. Find your button." },
       featured: true,
-      year: "",
+      year: "2024",
       genre: ["Platformer", "2D", "Pixel Art"],
       roles: ["art", "design"],
       platform: "Windows",
@@ -207,7 +207,7 @@ window.PORTFOLIO = {
       title: "Trick or Void",
       tagline: { tr: "2D platformer runner. Hayatın için koş.", en: "2D platformer runner. Run for your life." },
       featured: false,
-      year: "",
+      year: "2025",
       genre: ["Runner", "Platformer", "Halloween", "Pixel Art"],
       roles: ["dev", "design"],
       platform: "Windows",
