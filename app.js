@@ -128,7 +128,7 @@
   $("#heroStatus").innerHTML = P.available
     ? `<span class="badge-live"><span class="dot"></span>${esc(t("available"))}</span>` : "";
   $("#heroName").textContent = P.name;
-  $("#heroTitle").innerHTML = `${esc(L(P.title))}${P.subtitle ? `<span class="hero__sub">${esc(L(P.subtitle))}</span>` : ""}`;
+  $("#heroTitle").innerHTML = `${esc(L(P.title))}${P.subtitle ? `<span class="hero__sub" lang="en">${esc(L(P.subtitle))}</span>` : ""}`;
   $("#heroIntro").textContent = L(P.intro);
   $("#heroStats").innerHTML = P.stats.map((s) => `<div><dt>${esc(L(s.label))}</dt><dd>${esc(L(s.value))}</dd></div>`).join("");
 
@@ -137,7 +137,7 @@
   $("#heroWork").innerHTML = heroGames.map((p, i) => `
     <button class="work ${i === 0 ? "work--lead" : ""}" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">
       ${cover(p, "fill")}
-      <span class="work__label"><span lang="en">${esc(L(p.title))}</span><span class="work__role">${meta(p.myRole)}</span></span>
+      <span class="work__label"><span lang="en">${esc(L(p.title))}</span><span class="work__role" lang="en">${meta(p.myRole)}</span></span>
     </button>`).join("");
 
   /* ---------- Oyunlar: her oyun bir satır ---------- */

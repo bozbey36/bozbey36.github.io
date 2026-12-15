@@ -245,7 +245,7 @@ window.PORTFOLIO = {
       id: "salon",
       title: { tr: "Ortaçağ Salonu", en: "Medieval Hall" },
       tool: "Blender",
-      type: "3D Environment",
+      type: { tr: "3D Mekân", en: "3D Environment" },
       description: {
         tr: "İzometrik bir ortaçağ salonu ve onu oluşturan modüler asset paketi: duvarlar, mobilyalar, kitaplar ve dekoratif eşyalar.",
         en: "An isometric medieval hall and the modular asset pack it's built from: walls, furniture, books and decorative props."
