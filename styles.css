@@ -470,9 +470,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skill-group li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 
 /* ---------- İletişim: büyük yazıyla kapanış ---------- */
-.contact { background: var(--surface); border-top: 1px solid var(--line); padding-top: clamp(96px, 11vw, 160px); }
+/* Kapanış: dükkânın vitrin önü — üstte neon tüp, sol üstten turuncu tabela ışığı,
+   başlık neon tabela gibi yanar (sabit ışık, yanıp sönmez) */
+.contact {
+  position: relative;
+  padding-top: clamp(112px, 12vw, 176px);
+  background:
+    radial-gradient(70% 55% at 12% 0%, rgba(255, 106, 61, .16), transparent 70%),
+    radial-gradient(55% 45% at 90% 100%, rgba(212, 255, 63, .07), transparent 70%),
+    var(--pit);
+}
+.contact::before {             /* vitrin önü ışığı: turuncu neon tüp (üstteki tenteyle üst üste binmesin diye tente değil) */
+  content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 3px; border-radius: 3px; pointer-events: none;
+  background: var(--sign);
+  box-shadow: 0 0 10px var(--sign), 0 0 26px rgba(255, 106, 61, .55), 0 14px 60px rgba(255, 106, 61, .3);
+}
+.contact .eyebrow--light { color: var(--sign); text-shadow: 0 0 8px rgba(255, 106, 61, .55); }
 .contact__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 88px); align-items: end; }
-.contact__title { margin: 0; font: 900 clamp(min(56px, 14vw), 8.6vw, 128px)/.86 var(--f-display); font-stretch: 70%; text-transform: uppercase; }
+.contact__title {
+  margin: 0; font: 900 clamp(min(56px, 14vw), 8.6vw, 128px)/.86 var(--f-display); font-stretch: 70%; text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 0 6px rgba(212, 255, 63, .55), 0 0 24px rgba(212, 255, 63, .3), 0 0 70px rgba(212, 255, 63, .18);
+}
 .contact__lede { margin: 26px 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--ink-2); }
 
 /* Oyuncu üye kartı: üstte manyetik şerit, köşede çip */
@@ -483,7 +502,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(160deg, var(--panel), var(--well));
   border: 1px solid var(--edge); border-radius: 20px;
   padding: calc(clamp(24px, 3vw, 36px) + 44px) clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(212, 255, 63, .1), 0 0 60px -10px rgba(212, 255, 63, .16), inset 0 1px 0 rgba(255, 255, 255, .06);
 }
 .contact__card::before {       /* manyetik şerit */
   content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 30px; background: var(--pit);
