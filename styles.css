@@ -1,4 +1,10 @@
 /* =========================================================
+   RENK ŞEMASI — analog üçlü, renk çemberinde 14°–74° arası:
+   tabela turuncusu (14°) → pirinç (45°) → fosfor yeşili (74°).
+   Nötrler bu ailenin çok koyu, hafif yeşile çalan tonları;
+   krem kâğıt aynı ailenin açık ucu. Oran ≈ 60 nötr / 30 yüzey / 10 vurgu.
+   Yeni renk eklemeden önce aşağıdaki değişkenlerden birini kullan.
+   =========================================================
    TEMA — gece açık oyun dükkânı. Koyu zemin, fosfor yeşili neon
    (ana vurgu) ve sıcak turuncu tabela ışığı. Retro hissi yazıyla
    değil eşyalarla: tente, neon tabela, vitrin camı, delikli pano,
@@ -16,6 +22,7 @@
   --accent: #d4ff3f;
   --accent-ink: #0d0e0c;
   --accent-soft: rgba(212, 255, 63, .12);
+  --accent-hi: #e2ff7a;            /* vurgu üzerine gelince */
   --glow: 0 0 6px rgba(212, 255, 63, .55), 0 0 22px rgba(212, 255, 63, .22);
   --sign: #ff6a3d;                 /* tabela turuncusu: ikinci, az kullanılan ışık */
   --sign-soft: rgba(255, 106, 61, .14);
@@ -23,6 +30,16 @@
   --wood-top: #5c4330;
   --paper: #f3efe4;
   --paper-ink: #24211b;
+  --paper-mute: var(--paper-mute);           /* kâğıt üstü ikincil yazı: 4.9:1 */
+  --paper-line: var(--paper-line);
+  --brass: #e9d48a;                /* analog üçlünün orta rengi */
+  --brass-lo: #b8963c;
+  /* koyu yüzey basamakları (aynı ton, değişen açıklık) */
+  --pit: #070807;
+  --well: #10120f;
+  --panel: #1a1c18;
+  --panel-hi: #262a24;
+  --edge: #383d36;
 
   --radius: 12px;
   --radius-sm: 8px;
@@ -80,7 +97,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn--sm { height: 44px; padding: 0 18px; font-size: 14px; }
 .btn--accent { background: var(--accent); color: var(--accent-ink); }
-.btn--accent:hover { background: #e2ff7a; }
+.btn--accent:hover { background: var(--accent-hi); }
 .btn--ink { background: var(--ink); color: var(--bg); }
 .btn--ghost { background: transparent; border-color: var(--line); }
 .btn--ghost:hover { border-color: var(--ink-2); }
@@ -104,7 +121,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .topbar::after {              /* dükkân tentesi: çizgili, alt kenarı dalgalı */
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
-  background: repeating-linear-gradient(90deg, var(--sign) 0 28px, #e9e3d3 28px 56px);
+  background: repeating-linear-gradient(90deg, var(--sign) 0 28px, var(--paper) 28px 56px);
   -webkit-mask: linear-gradient(#000 0 0) top / 100% 6px no-repeat, radial-gradient(circle at 14px 6px, #000 9.5px, transparent 10px) 0 0 / 28px 16px repeat-x;
           mask: linear-gradient(#000 0 0) top / 100% 6px no-repeat, radial-gradient(circle at 14px 6px, #000 9.5px, transparent 10px) 0 0 / 28px 16px repeat-x;
   opacity: .9;
@@ -169,7 +186,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 40px 0 0; padding: 4px;
-  border-radius: 12px; background: #070807;
+  border-radius: 12px; background: var(--pit);
   border: 1px solid var(--line);
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, .7);
 }
@@ -185,7 +202,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto auto;
   padding: 14px; border-radius: 20px;
-  background: linear-gradient(#1a1c18, #121411);
+  background: linear-gradient(var(--panel), var(--well));
   border: 1px solid var(--line);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 40px 80px -30px rgba(255, 106, 61, .28);
 }
@@ -229,7 +246,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Kapak görseli / üretilmiş yer tutucu ---------- */
 .cover {
   position: relative; overflow: hidden;
-  background: var(--raise); color: #fff;
+  background: var(--raise); color: var(--ink);
   display: flex; align-items: flex-end; isolation: isolate;
 }
 .cover--fill { height: 100%; }
@@ -279,14 +296,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 5px; }
 .chip {
   height: 44px; padding: 0 16px; border-radius: 10px;
-  border: 1px solid #3a3f38; background: linear-gradient(#262a24, #1c1f1b);
+  border: 1px solid var(--edge); background: linear-gradient(var(--panel-hi), var(--raise));
   font: 400 12px/1 var(--f-px); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2);
-  box-shadow: 0 5px 0 #0a0b09, inset 0 1px 0 rgba(255, 255, 255, .08);
+  box-shadow: 0 5px 0 var(--pit), inset 0 1px 0 rgba(255, 255, 255, .08);
   transition: transform .1s var(--ease), box-shadow .1s, color .15s, background .15s;
 }
-.chip:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 6px 0 #0a0b09, inset 0 1px 0 rgba(255, 255, 255, .08); }
-.chip:active, .chip.is-active { transform: translateY(4px); box-shadow: 0 1px 0 #0a0b09, inset 0 1px 0 rgba(255, 255, 255, .08); }
-.chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 #0a0b09, var(--glow); }
+.chip:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 6px 0 var(--pit), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.chip:active, .chip.is-active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pit), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 var(--pit), var(--glow); }
 .chip__count { margin-left: 8px; opacity: .6; }
 
 /* ---------- Oyunlar: büyük görsel + künye ---------- */
@@ -296,13 +313,42 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: clamp(28px, 4vw, 64px); align-items: center;
 }
 .project.is-hidden { display: none; }
+/* Tüplü televizyon: kasa, kavisli cam, tarama çizgileri, hoparlör ızgarası,
+   bekleme ışığı (turuncu) — üzerine gelince ekran "açılır" (ışık yeşile döner) */
 .project__media {
-  display: block; width: 100%; padding: 0; overflow: hidden;
-  border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--raise); aspect-ratio: 16 / 9;
-  transition: transform .2s var(--ease), border-color .2s;
+  --led: var(--sign);
+  position: relative; display: block; width: 100%;
+  padding: 14px 14px 40px; border: 0; border-radius: 24px;
+  background:
+    repeating-linear-gradient(90deg, var(--pit) 0 2px, transparent 2px 5px) left 24px bottom 15px / 74px 12px no-repeat,
+    linear-gradient(170deg, var(--panel-hi), var(--panel) 70%, var(--well));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    inset 0 -5px 0 rgba(0, 0, 0, .35),
+    0 20px 30px -16px rgba(0, 0, 0, .85);
+  transition: transform .2s var(--ease), box-shadow .2s;
 }
-.project__media:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.project__media:hover { --led: var(--accent); transform: translateY(-2px); }
+.project__media .cover {
+  height: auto; aspect-ratio: 16 / 10;
+  border-radius: 18px / 24px;
+  box-shadow: 0 0 0 3px var(--pit);
+}
+.project__media::after {         /* cam: kenar kararması + tarama çizgileri + yansıma */
+  content: ""; position: absolute; inset: 14px 14px 40px; z-index: 2; pointer-events: none;
+  border-radius: 18px / 24px;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .08) 0 16%, transparent 16% 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, .5) 100%);
+}
+.project__media::before {        /* ön panel: güç ışığı + iki düğme */
+  content: ""; position: absolute; right: 24px; bottom: 12px; width: 70px; height: 16px;
+  background:
+    radial-gradient(circle at 9px 8px, var(--led) 0 3px, color-mix(in srgb, var(--led) 35%, transparent) 3.5px, transparent 8px),
+    radial-gradient(circle at 40px 8px, var(--edge) 0 6px, var(--pit) 6.5px 7px, transparent 7.5px),
+    radial-gradient(circle at 62px 8px, var(--edge) 0 6px, var(--pit) 6.5px 7px, transparent 7.5px);
+}
 .project__media .cover img { transition: transform .5s var(--ease); }
 .project__media:hover .cover img { transform: scale(1.03); }
 
@@ -326,7 +372,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   content: ""; position: absolute; top: 5px; left: 50%; width: 6px; height: 6px; margin-left: -3px;
   border-radius: 50%; background: var(--surface);
 }
-.pricetag small { font: 600 10px/1 var(--f-mono); letter-spacing: .08em; color: #7a7466; }
+.pricetag small { font: 600 10px/1 var(--f-mono); letter-spacing: .08em; color: var(--paper-mute); }
 .project__body { display: flex; flex-direction: column; gap: 16px; }
 .project__num {                /* reyon numarası */
   display: inline-block; margin-right: 12px; padding: 4px 7px 3px; border-radius: 4px;
@@ -374,7 +420,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile:hover img { transform: scale(1.03); }
 .tile__more {
   position: absolute; inset: 0; display: grid; place-items: center;
-  background: rgba(10, 11, 9, .62); color: #fff;
+  background: rgba(10, 11, 9, .62); color: var(--ink);
   font: 800 28px/1 var(--f-display);
 }
 
@@ -401,13 +447,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skill-group {
   position: relative;
   padding: 30px 14px 40px; border-radius: 6px 6px 14px 14px;
-  background: linear-gradient(#262a24, #1d201c);
+  background: linear-gradient(var(--panel-hi), var(--panel));
   clip-path: polygon(0 0, 30% 0, 33% 10px, 67% 10px, 70% 0, 100% 0, 100% 100%, 0 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
 }
 .skill-group::after {
   content: ""; position: absolute; left: 22%; right: 22%; bottom: 12px; height: 14px;
-  background: repeating-linear-gradient(90deg, #0d0e0c 0 3px, transparent 3px 8px);
+  background: repeating-linear-gradient(90deg, var(--bg) 0 3px, transparent 3px 8px);
   opacity: .8;
 }
 .skill-group h3 {
@@ -419,7 +465,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skill-group h3 span { font: 400 11px/1 var(--f-px); color: var(--accent-ink); opacity: .7; }
 .skill-group:nth-child(2) h3 { background: var(--sign); }
 .skill-group:nth-child(3) h3 { background: var(--paper); }
-.skill-group ul { list-style: none; margin: 0; padding: 16px 14px 18px; display: grid; gap: 9px; background: #10120f; border-radius: 0 0 6px 6px; }
+.skill-group ul { list-style: none; margin: 0; padding: 16px 14px 18px; display: grid; gap: 9px; background: var(--well); border-radius: 0 0 6px 6px; }
 .skill-group li { font-size: 14.5px; color: var(--ink-2); padding-left: 16px; position: relative; }
 .skill-group li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 
@@ -434,20 +480,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative; overflow: hidden;
   background:
     radial-gradient(120% 80% at 100% 0, rgba(255, 106, 61, .14), transparent 60%),
-    linear-gradient(160deg, #1d201b, #0f110e);
-  border: 1px solid #343a32; border-radius: 20px;
+    linear-gradient(160deg, var(--panel), var(--well));
+  border: 1px solid var(--edge); border-radius: 20px;
   padding: calc(clamp(24px, 3vw, 36px) + 44px) clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
 }
 .contact__card::before {       /* manyetik şerit */
-  content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 30px; background: #050605;
+  content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 30px; background: var(--pit);
 }
 .contact__card::after {        /* çip */
   content: ""; position: absolute; right: clamp(24px, 3vw, 36px); top: 64px; width: 40px; height: 30px; border-radius: 6px;
   background:
     linear-gradient(90deg, transparent 45%, rgba(0, 0, 0, .35) 45% 55%, transparent 55%),
     linear-gradient(transparent 30%, rgba(0, 0, 0, .35) 30% 36%, transparent 36% 64%, rgba(0, 0, 0, .35) 64% 70%, transparent 70%),
-    linear-gradient(135deg, #e9d48a, #b8963c);
+    linear-gradient(135deg, var(--brass), var(--brass-lo));
 }
 .contact__label { margin: 0 0 12px; font-size: 11.5px; color: var(--ink-3); }
 .contact__mail {
@@ -523,22 +569,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
           mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
 }
-.receipt__head { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed #bdb5a3; }
+.receipt__head { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed var(--paper-line); }
 .receipt__shop { font: 400 17px/1.15 var(--f-px); text-transform: uppercase; }
-.receipt__sub { margin-top: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6f685a; }
+.receipt__sub { margin-top: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--paper-mute); }
 .receipt__rows { margin: 8px 0 0; display: grid; }
 .receipt__rows div { display: flex; gap: 8px; padding: 6px 0; align-items: baseline; }
-.receipt__rows dt { color: #6f685a; white-space: nowrap; }
-.receipt__rows .fill { flex: 1; min-width: 12px; border-bottom: 1.5px dotted #b0a893; transform: translateY(-4px); }
+.receipt__rows dt { color: var(--paper-mute); white-space: nowrap; }
+.receipt__rows .fill { flex: 1; min-width: 12px; border-bottom: 1.5px dotted var(--paper-line); transform: translateY(-4px); }
 .receipt__rows dd { margin: 0; text-align: right; font-weight: 500; max-width: 62%; }
-.receipt__note { margin: 12px 0 0; padding-top: 12px; border-top: 2px dashed #bdb5a3; text-align: center; font-weight: 600; }
+.receipt__note { margin: 12px 0 0; padding-top: 12px; border-top: 2px dashed var(--paper-line); text-align: center; font-weight: 600; }
 .receipt__actions { display: grid; gap: 10px; margin-top: 18px; }
 .receipt .btn { width: 100%; font-family: var(--f-body); }
 .receipt .btn--accent { background: var(--paper-ink); color: var(--paper); }
-.receipt .btn--accent:hover { background: #000; }
-.receipt .btn--ghost { border-color: #bdb5a3; color: var(--paper-ink); }
+.receipt .btn--accent:hover { background: var(--pit); }
+.receipt .btn--ghost { border-color: var(--paper-line); color: var(--paper-ink); }
 .receipt .btn--ghost:hover { border-color: var(--paper-ink); }
-.receipt__thanks { margin: 18px 0 0; text-align: center; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #6f685a; }
+.receipt__thanks { margin: 18px 0 0; text-align: center; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-mute); }
 .receipt__barcode {
   height: 36px; margin-top: 10px;
   background: repeating-linear-gradient(90deg, var(--paper-ink) 0 2px, transparent 2px 4px, var(--paper-ink) 4px 5px, transparent 5px 8px, var(--paper-ink) 8px 11px, transparent 11px 12px);
@@ -555,7 +601,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb__img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 6px; }
 .lb__close, .lb__nav {
   position: absolute; border: 1px solid var(--line); border-radius: 999px;
-  background: rgba(255,255,255,.06); color: #fff;
+  background: rgba(255,255,255,.06); color: var(--ink);
   display: grid; place-items: center; transition: background .15s;
 }
 .lb__close:hover, .lb__nav:hover { background: rgba(255,255,255,.16); }
@@ -594,6 +640,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .lb__bar { left: 16px; right: 140px; bottom: 26px; }
 }
 @media (max-width: 600px) {
+  .project__media { padding: 9px 9px 30px; border-radius: 18px; background-position: left 18px bottom 11px, 0 0; }
+  .project__media::after { inset: 9px 9px 30px; border-radius: 14px / 18px; }
+  .project__media .cover { border-radius: 14px / 18px; }
+  .project__media::before { right: 16px; bottom: 7px; }
   .skills { grid-template-columns: 1fr; }
   .stats div { padding: 12px 10px; }
   .stats dd { font-size: 19px; }
