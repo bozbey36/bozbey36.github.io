@@ -132,6 +132,7 @@
     ? `<span class="badge-live"><span class="dot"></span>${esc(t("available"))}</span>` : "";
   $("#heroName").textContent = P.name;
   $("#heroTitle").innerHTML = `${esc(L(P.title))}${P.subtitle ? `<span class="hero__sub" lang="en">${esc(L(P.subtitle))}</span>` : ""}`;
+  $("#heroFacts").textContent = L(P.heroFacts);
   $("#heroIntro").textContent = L(P.intro);
   $("#heroStats").innerHTML = P.stats.map((s) => `<div><dt>${esc(L(s.label))}</dt><dd>${esc(L(s.value))}</dd></div>`).join("");
 

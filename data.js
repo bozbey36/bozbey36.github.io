@@ -30,6 +30,7 @@ window.PORTFOLIO = {
         en: "On the art side, I make 2D characters, props and animation with Aseprite and Krita, and 3D models with Blender, ZBrush and Maya. I adapt quickly to teams, take ownership, and I'm always eager to learn."
       }
     ],
+    heroFacts: { tr: "Dijital Oyun Tasarımı, Doğu Akdeniz Üniversitesi · İngilizce B1", en: "Digital Game Design, Eastern Mediterranean University · English B1" },
     facts: [
       [{ tr: "Eğitim", en: "Education" }, { tr: "Dijital Oyun Tasarımı, Doğu Akdeniz Üniversitesi (devam ediyor)", en: "Digital Game Design, Eastern Mediterranean University (ongoing)" }],
       [{ tr: "Ekip", en: "Team" }, { tr: "Teppen Team — Game Developer, Designer & Artist", en: "Teppen Team — Game Developer, Designer & Artist" }],

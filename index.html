@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="900" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- shortcut: ?v= elle artırılıyor; her yayında css/js değişince bir artırın, yoksa ziyaretçiler 10 dk eski dosyaları görebilir -->
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="skip">
@@ -33,8 +33,8 @@
       <a href="#top" class="brand" id="brand"></a>
       <nav class="nav" aria-label="Menu">
         <a href="#games" data-i18n="nav.games">Oyunlar</a>
-        <a href="#profile" data-i18n="nav.about">Hakkımda</a>
         <a href="#art" data-i18n="nav.art">Art</a>
+        <a href="#profile" data-i18n="nav.about">Hakkımda</a>
         <a href="#contact" data-i18n="nav.contact">İletişim</a>
       </nav>
       <div class="topbar__actions">
@@ -51,6 +51,7 @@
         <p class="eyebrow" id="heroStatus"></p>
         <h1 class="hero__name" id="heroName"></h1>
         <p class="hero__title" id="heroTitle"></p>
+        <p class="hero__facts" id="heroFacts"></p>
         <p class="hero__text" id="heroIntro"></p>
         <div class="hero__cta">
           <a class="btn btn--accent" href="#games" data-i18n="hero.browse">Projelere göz at</a>
@@ -73,6 +74,17 @@
       </div>
     </section>
 
+    <!-- ART -->
+    <section class="section" id="art">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="art.title">Görsel çalışmalar</h2>
+          <p class="section__lede" data-i18n="art.lede">Aseprite ile pixel art, Blender ve ZBrush ile 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.</p>
+        </div>
+        <div class="collections" id="artGrid"></div>
+      </div>
+    </section>
+
     <!-- PROFİL -->
     <section class="section wrap profile" id="profile">
       <div class="profile__side">
@@ -84,17 +96,6 @@
       <div class="profile__main">
         <div class="prose" id="profileAbout"></div>
         <div class="skills" id="skills"></div>
-      </div>
-    </section>
-
-    <!-- ART -->
-    <section class="section" id="art">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="section__title" data-i18n="art.title">Görsel çalışmalar</h2>
-          <p class="section__lede" data-i18n="art.lede">Aseprite ile pixel art, Blender ve ZBrush ile 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.</p>
-        </div>
-        <div class="collections" id="artGrid"></div>
       </div>
     </section>
 
@@ -138,7 +139,7 @@
     <div class="lb__bar"><span id="lbCap"></span><span class="status" id="lbCount"></span></div>
   </dialog>
 
-  <script src="data.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="data.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
