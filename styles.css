@@ -30,8 +30,8 @@
   --wood-top: #5c4330;
   --paper: #f3efe4;
   --paper-ink: #24211b;
-  --paper-mute: var(--paper-mute);           /* kâğıt üstü ikincil yazı: 4.9:1 */
-  --paper-line: var(--paper-line);
+  --paper-mute: #6f685a;           /* kâğıt üstü ikincil yazı: 4.8:1 (AA) */
+  --paper-line: #bdb5a3;           /* kâğıt üstü kesik/noktalı çizgiler */
   --brass: #e9d48a;                /* analog üçlünün orta rengi */
   --brass-lo: #b8963c;
   /* koyu yüzey basamakları (aynı ton, değişen açıklık) */
