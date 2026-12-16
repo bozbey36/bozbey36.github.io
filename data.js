@@ -33,7 +33,6 @@ window.PORTFOLIO = {
     heroFacts: { tr: "Dijital Oyun Tasarımı, Doğu Akdeniz Üniversitesi · İngilizce B1", en: "Digital Game Design, Eastern Mediterranean University · English B1" },
     facts: [
       [{ tr: "Eğitim", en: "Education" }, { tr: "Dijital Oyun Tasarımı, Doğu Akdeniz Üniversitesi (devam ediyor)", en: "Digital Game Design, Eastern Mediterranean University (ongoing)" }],
-      [{ tr: "Ekip", en: "Team" }, { tr: "Teppen Team — Game Developer, Designer & Artist", en: "Teppen Team — Game Developer, Designer & Artist" }],
       [{ tr: "Diller", en: "Languages" }, { tr: "Türkçe (anadil), İngilizce (B1)", en: "Turkish (native), English (B1)" }]
     ],
     skills: [
