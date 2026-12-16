@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T03:23:03.338Z",
+        "reason": "Neon tabela ve vitrin isigi gece acik oyun dukkani temasinin parcasi (CLAUDE.md marka karari)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T03:23:03.501Z",
+        "reason": "Lightbox gorseli; src calisirken JS ile ataniyor"
+      }
+    ]
+  }
+}
