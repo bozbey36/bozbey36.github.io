@@ -37,6 +37,7 @@ Ziyaretçiyi Bozhan'la iletişime geçirmek. Başarı ölçüsü: ziyaretçi e-p
 - Bölümler: profil ve tanıtım, beceriler, istatistikler, oyun projeleri (rol filtresi: dev / design / art), art koleksiyonları, iletişim bağlantıları.
 - Her oyunun ayrıntı görünümü `/#<proje-id>`: açıklama, katkılar, süreç notu, ekran görüntüleri, lightbox, oynama bağlantısı.
 - İndirilebilir CV yok (karar verilmedi).
+- Rol unvanları (`myRole`, örn. "Programmer & Level Designer") ve sektörde Türkçede de kullanılan tür adları (Roguelike, Platformer) bilinçli olarak İngilizce kalır.
 
 ## Brand Commitments
 

@@ -7,7 +7,7 @@
   <meta name="description" content="Bozhan Bozanoğlu — Unity ile oyun geliştiren, oyun tasarımcısı ve 2D/3D artist. Game jam projeleri ve art çalışmaları." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet" />
   <meta name="theme-color" content="#0d0e0c" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://bozbey36.github.io/" />
@@ -21,21 +21,25 @@
   <meta property="og:image:height" content="900" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- shortcut: ?v= elle artırılıyor; her yayında css/js değişince bir artırın, yoksa ziyaretçiler 10 dk eski dosyaları görebilir -->
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
+  <div class="skip">
+    <a href="#games" data-i18n="skip.games">Oyunlara geç</a>
+    <a href="#contact" data-i18n="skip.contact">İletişime geç</a>
+  </div>
   <header class="topbar">
     <div class="wrap topbar__inner">
       <a href="#top" class="brand" id="brand"></a>
       <nav class="nav" aria-label="Menu">
         <a href="#games" data-i18n="nav.games">Oyunlar</a>
-        <a href="#art" data-i18n="nav.art">Art</a>
         <a href="#profile" data-i18n="nav.about">Hakkımda</a>
+        <a href="#art" data-i18n="nav.art">Art</a>
         <a href="#contact" data-i18n="nav.contact">İletişim</a>
       </nav>
       <div class="topbar__actions">
         <button class="icon-btn lang-btn" id="langToggle" aria-label="Switch to English" title="Switch to English">EN</button>
-        <a class="btn btn--ink btn--sm" href="#contact" data-i18n="nav.cta">İletişime geç</a>
+        <a class="btn btn--ink btn--sm" href="#contact"><span class="cta--long" data-i18n="nav.cta">İletişime geç</span><span class="cta--short" data-i18n="nav.contact">İletişim</span></a>
       </div>
     </div>
   </header>
@@ -54,34 +58,18 @@
         </div>
         <dl class="stats" id="heroStats"></dl>
       </div>
-      <div class="hero__work" id="heroWork" data-i18n-aria="featured.aria" role="group" aria-label="Öne çıkan projeler"></div>
+      <div class="hero__work" id="heroWork" data-i18n-aria="featured.aria" role="group" aria-label="Öne çıkan işler"></div>
     </section>
 
     <!-- OYUNLAR: raf -->
     <section class="section section--band" id="games">
       <div class="wrap">
       <div class="section__head">
-        <div>
-          <p class="eyebrow" data-i18n="games.eyebrow">Game jam projeleri</p>
-          <h2 class="section__title" data-i18n="games.title">Oyunlar</h2>
-        </div>
-        <div class="filters" id="filters" role="tablist" data-i18n-aria="filter.aria" aria-label="Role göre filtrele"></div>
+        <h2 class="section__title" data-i18n="games.title">Oyunlar</h2>
+        <div class="filters" id="filters" role="group" data-i18n-aria="filter.aria" aria-label="Role göre filtrele"></div>
+        <p class="sr-only" id="filterStatus" aria-live="polite"></p>
       </div>
       <div class="projects" id="projectGrid"></div>
-      </div>
-    </section>
-
-    <!-- ART -->
-    <section class="section" id="art">
-      <div class="wrap">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">Art</p>
-            <h2 class="section__title" data-i18n="art.title">Görsel çalışmalar</h2>
-          </div>
-          <p class="section__lede" data-i18n="art.lede">Blender ve ZBrush ile yaptığım 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.</p>
-        </div>
-        <div class="collections" id="artGrid"></div>
       </div>
     </section>
 
@@ -89,7 +77,6 @@
     <section class="section wrap profile" id="profile">
       <div class="profile__side">
         <div class="avatar" id="avatar"></div>
-        <p class="eyebrow" data-i18n="profile.eyebrow">Hakkımda</p>
         <h2 class="section__title" id="profileName"></h2>
         <p class="muted" id="profileMeta"></p>
         <dl class="facts" id="profileFacts"></dl>
@@ -100,20 +87,31 @@
       </div>
     </section>
 
+    <!-- ART -->
+    <section class="section" id="art">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="art.title">Görsel çalışmalar</h2>
+          <p class="section__lede" data-i18n="art.lede">Aseprite ile pixel art, Blender ve ZBrush ile 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.</p>
+        </div>
+        <div class="collections" id="artGrid"></div>
+      </div>
+    </section>
+
     <!-- İLETİŞİM -->
     <section class="contact" id="contact">
       <div class="wrap contact__inner">
         <div class="contact__lead">
-          <p class="eyebrow eyebrow--light" data-i18n="nav.contact">İletişim</p>
           <h2 class="contact__title" data-i18n="contact.title">Birlikte bir şey<br />yapalım.</h2>
           <p class="contact__lede" data-i18n="contact.lede">Staj, iş ya da bir jam takımı için tek bir mesaj yeter.</p>
         </div>
         <div class="contact__card">
           <p class="contact__label px" data-i18n="contact.email">E-posta</p>
-          <a class="contact__mail" id="contactMail" href="#"></a>
+          <p class="contact__mail" id="contactMail"></p>
           <div class="contact__actions">
             <a class="btn btn--accent" id="contactSend" href="#" data-i18n="contact.send">E-posta gönder</a>
             <button class="btn btn--ghost" id="contactCopy" type="button" data-i18n="contact.copy">Kopyala</button>
+            <span class="sr-only" id="copyStatus" aria-live="polite"></span>
           </div>
           <p class="contact__label px" data-i18n="contact.elsewhere">Diğer adresler</p>
           <div class="contact__links" id="contactLinks"></div>
@@ -140,7 +138,7 @@
     <div class="lb__bar"><span id="lbCap"></span><span class="status" id="lbCount"></span></div>
   </dialog>
 
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

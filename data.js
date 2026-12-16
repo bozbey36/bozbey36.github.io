@@ -52,7 +52,7 @@ window.PORTFOLIO = {
     stats: [
       { value: "4", label: { tr: "Game jam oyunu", en: "Game jam games" } },
       { value: "2", label: { tr: "Jam ödülü", en: "Jam awards" } },
-      { value: "2D+3D", label: { tr: "Art üretimi", en: "Art production" } }
+      { value: "3", label: { tr: "Rol: kod, tasarım, art", en: "Roles: code, design, art" } }
     ],
     links: {
       email: "bozhans34@gmail.com",
@@ -88,7 +88,6 @@ window.PORTFOLIO = {
       color: "#8a5a1f",
       cover: "assets/games/versatil/cover.webp",
       screens: [
-        "assets/games/versatil/cover.webp",
         "assets/games/versatil/shot1.jpg",
         "assets/games/versatil/shot6.jpg",
         "assets/games/versatil/shot3.jpg",
@@ -121,7 +120,7 @@ window.PORTFOLIO = {
       },
       featured: true,
       year: "2026",
-      genre: ["Fighting", "Roguelike", { tr: "Birinci şahıs", en: "First-person" }],
+      genre: [{ tr: "Dövüş", en: "Fighting" }, "Roguelike", { tr: "Birinci şahıs", en: "First-person" }],
       roles: ["dev", "art"],
       platform: "Windows",
       engine: "Unity",
@@ -177,11 +176,11 @@ window.PORTFOLIO = {
       color: "#3B8580",
       cover: "assets/games/robutton/orman.webp",
       screens: [
-        "assets/games/robutton/menu.webp",
-        "assets/games/robutton/hurdalik.webp",
-        "assets/games/robutton/magara.webp",
-        "assets/games/robutton/orman.webp",
-        "assets/games/robutton/gokyuzu.webp",
+        { src: "assets/games/robutton/menu.webp", caption: { tr: "Ana menü", en: "Main menu" } },
+        { src: "assets/games/robutton/hurdalik.webp", caption: { tr: "Hurdalık", en: "Junkyard" } },
+        { src: "assets/games/robutton/magara.webp", caption: { tr: "Mağara", en: "Cave" } },
+        { src: "assets/games/robutton/orman.webp", caption: { tr: "Orman", en: "Forest" } },
+        { src: "assets/games/robutton/gokyuzu.webp", caption: { tr: "Gökyüzü", en: "Sky" } },
         "assets/games/robutton/buton.webp"
       ],
       video: "",
@@ -220,7 +219,10 @@ window.PORTFOLIO = {
       jam: { tr: "EMU Halloween Game Jam (yarışmasız)", en: "EMU Halloween Game Jam (non-competitive)" },
       color: "#24104F",
       cover: "assets/games/trickorvoid/oyun.webp",
-      screens: ["assets/games/trickorvoid/menu.webp", "assets/games/trickorvoid/oyun.webp"],
+      screens: [
+        { src: "assets/games/trickorvoid/menu.webp", caption: { tr: "Ana menü", en: "Main menu" } },
+        { src: "assets/games/trickorvoid/oyun.webp", caption: { tr: "Oynanış", en: "Gameplay" } }
+      ],
       video: "",
       description: {
         tr: "Cadılar Bayramı temalı bir 2D runner. Peşindeki boşluk canavarından kaçarken 50 şeker toplamaya çalışırsın. Hikâye modunun yanında sonsuz (Endless) mod da var; kontroller zıplama, dash ve hareketten oluşuyor.",
@@ -242,6 +244,23 @@ window.PORTFOLIO = {
   // Art koleksiyonları: ilk görsel büyük gösterilir
   art: [
     {
+      id: "robutton-pixel",
+      hero: true,
+      title: { tr: "Robutton bölümleri", en: "Robutton levels" },
+      tool: "Aseprite",
+      type: { tr: "2D Pixel Art", en: "2D Pixel Art" },
+      description: {
+        tr: "First Class Game Jam'i birincilikle bitiren Robutton'ın dünyası: hurdalık, mağara, orman ve gökyüzü. Ana ekran ve birkaç buton dışında oyundaki bütün çizimler bana ait.",
+        en: "The world of Robutton, the First Class Game Jam winner: junkyard, cave, forest and sky. All of the in-game art except the main menu and a few buttons is mine."
+      },
+      images: [
+        { src: "assets/games/robutton/orman.webp", caption: { tr: "Orman", en: "Forest" } },
+        { src: "assets/games/robutton/hurdalik.webp", caption: { tr: "Hurdalık", en: "Junkyard" } },
+        { src: "assets/games/robutton/magara.webp", caption: { tr: "Mağara", en: "Cave" } },
+        { src: "assets/games/robutton/gokyuzu.webp", caption: { tr: "Gökyüzü", en: "Sky" } }
+      ]
+    },
+    {
       id: "salon",
       title: { tr: "Ortaçağ Salonu", en: "Medieval Hall" },
       tool: "Blender",
@@ -262,6 +281,7 @@ window.PORTFOLIO = {
     },
     {
       id: "viking",
+      hero: true,
       title: "Viking",
       tool: "ZBrush",
       type: { tr: "Karakter Sculpt", en: "Character Sculpt" },

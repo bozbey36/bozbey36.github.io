@@ -28,15 +28,17 @@
     "nav.about": { tr: "Hakkımda", en: "About" },
     "nav.contact": { tr: "İletişim", en: "Contact" },
     "nav.cta": { tr: "İletişime geç", en: "Get in touch" },
+    "skip.games": { tr: "Oyunlara geç", en: "Skip to games" },
+    "skip.contact": { tr: "İletişime geç", en: "Skip to contact" },
     "lang.switch": { tr: "Switch to English", en: "Türkçeye geç" },
     "available": { tr: "İş tekliflerine açık", en: "Open to work" },
     "hero.browse": { tr: "Projelere göz at", en: "Browse projects" },
     "hero.profile": { tr: "Profili gör", en: "View profile" },
     "featured": { tr: "Öne çıkan", en: "Featured" },
-    "featured.aria": { tr: "Öne çıkan projeler", en: "Featured projects" },
-    "games.eyebrow": { tr: "Game jam projeleri", en: "Game jam projects" },
+    "featured.aria": { tr: "Öne çıkan işler", en: "Featured work" },
     "games.title": { tr: "Oyunlar", en: "Games" },
     "filter.aria": { tr: "Role göre filtrele", en: "Filter by role" },
+    "filter.count": { tr: "oyun gösteriliyor", en: "games shown" },
     "filter.all": { tr: "Tümü", en: "All" },
     "role.dev": { tr: "Geliştirme", en: "Development" },
     "role.design": { tr: "Tasarım", en: "Design" },
@@ -44,11 +46,11 @@
     "view": { tr: "Detaylar", en: "Details" },
     "details": { tr: "detayları", en: "details" },
     "art.title": { tr: "Görsel çalışmalar", en: "Visual work" },
-    "art.lede": { tr: "Blender ve ZBrush ile yaptığım 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.", en: "3D work made in Blender and ZBrush. Click any image to enlarge it." },
+    "art.lede": { tr: "Aseprite ile pixel art, Blender ve ZBrush ile 3D çalışmalar. Görsellere tıklayarak büyütebilirsin.", en: "Pixel art in Aseprite, 3D work in Blender and ZBrush. Click any image to enlarge it." },
     "art.count": { tr: "görsel", en: "images" },
-    "profile.eyebrow": { tr: "Hakkımda", en: "About me" },
     "r.sub": { tr: "Proje künyesi", en: "Project credits" },
     "r.thanks": { tr: "Oynadığın için teşekkürler!", en: "Thanks for playing!" },
+    "r.contact": { tr: "Birlikte bir oyun yapalım mı? E-posta at →", en: "Want to make a game together? Email me →" },
     "contact.title": { tr: "Birlikte bir şey<br />yapalım.", en: "Let's make<br />something together." },
     "contact.email": { tr: "E-posta", en: "Email" },
     "contact.games": { tr: "Oyunlar", en: "Games" },
@@ -58,6 +60,7 @@
     "contact.send": { tr: "E-posta gönder", en: "Send an email" },
     "contact.copy": { tr: "Kopyala", en: "Copy" },
     "contact.copied": { tr: "Kopyalandı ✓", en: "Copied ✓" },
+    "contact.copyfail": { tr: "Adres seçildi, Ctrl+C ile kopyala", en: "Address selected, press Ctrl+C to copy" },
     "contact.elsewhere": { tr: "Diğer adresler", en: "Find me on" },
     "m.about": { tr: "Oyun hakkında", en: "About the game" },
     "m.contrib": { tr: "Benim katkım", en: "My contribution" },
@@ -124,7 +127,7 @@
 
   /* ---------- Hero ---------- */
   document.title = `${P.name} · ${L(P.title)}`;
-  $("#brand").innerHTML = `<span class="brand__mark">${esc(initials(P.name))}</span>${esc(P.name)}`;
+  $("#brand").innerHTML = `<span class="brand__mark" aria-hidden="true">${esc(initials(P.name))}</span><span class="brand__name">${esc(P.name)}</span>`;
   $("#heroStatus").innerHTML = P.available
     ? `<span class="badge-live"><span class="dot"></span>${esc(t("available"))}</span>` : "";
   $("#heroName").textContent = P.name;
@@ -132,23 +135,28 @@
   $("#heroIntro").textContent = L(P.intro);
   $("#heroStats").innerHTML = P.stats.map((s) => `<div><dt>${esc(L(s.label))}</dt><dd>${esc(L(s.value))}</dd></div>`).join("");
 
-  /* ---------- Hero: öne çıkan oyunlar, ilk ekranda büyük ---------- */
-  const heroGames = [...D.projects.filter((p) => p.featured), ...D.projects.filter((p) => !p.featured)].slice(0, 3);
-  $("#heroWork").innerHTML = heroGames.map((p, i) => `
-    <button class="work ${i === 0 ? "work--lead" : ""}" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">
-      ${cover(p, "fill")}
-      <span class="work__label"><span lang="en">${esc(L(p.title))}</span><span class="work__role" lang="en">${meta(p.myRole)}</span></span>
+  /* ---------- Hero vitrini: bir oyun, bir pixel art, bir 3D iş ---------- */
+  const lead = D.projects.find((p) => p.featured) || D.projects[0];
+  const heroArt = D.art.filter((c) => c.hero).slice(0, 2);
+  $("#heroWork").innerHTML = `
+    <button class="work work--lead" data-open="${esc(lead.id)}" aria-label="${esc(L(lead.title))} ${esc(t("details"))}">
+      ${cover(lead, "fill")}
+      <span class="work__label"><span lang="en">${esc(L(lead.title))}</span><span class="work__role" lang="en">${meta(lead.myRole)}</span></span>
+    </button>` + heroArt.map((c) => `
+    <button class="work" data-art="${esc(c.id)}" data-i="0" aria-label="${esc(L(c.title))} · ${meta(c.tool, c.type)}">
+      <div class="cover cover--fill"><img src="${esc(c.images[0].src)}" alt="" loading="lazy" /></div>
+      <span class="work__label"><span>${esc(L(c.title))}</span><span class="work__role">${meta(c.tool, c.type)}</span></span>
     </button>`).join("");
 
   /* ---------- Oyunlar: her oyun bir satır ---------- */
-  $("#projectGrid").innerHTML = D.projects.map((p, i) => `
+  $("#projectGrid").innerHTML = D.projects.map((p) => `
     <article class="project" data-roles="${esc(p.roles.join("|"))}">
       <div class="project__display">
-        <button class="project__media" data-open="${esc(p.id)}" aria-label="${esc(L(p.title))} ${esc(t("details"))}">${cover(p, "fill")}</button>
+        <button class="project__media" data-open="${esc(p.id)}" tabindex="-1" aria-hidden="true">${cover(p, "fill")}</button>
         ${L(p.duration) || L(p.year) ? `<span class="pricetag" aria-hidden="true"><small>${esc(L(p.duration) ? t("s.duration") : "Jam")}</small>${esc(L(p.duration) || L(p.year))}</span>` : ""}
       </div>
       <div class="project__body">
-        <p class="status"><span class="project__num">${String(i + 1).padStart(2, "0")}</span>${meta(p.status, p.year, p.duration, p.team)}</p>
+        <p class="status">${meta(p.status, p.year, p.team)}</p>
         <h3 class="project__title" lang="en">${esc(L(p.title))}</h3>
         <p class="project__tagline">${esc(L(p.tagline))}</p>
         <div class="tags">${L(p.highlight) ? `<span class="tag tag--win">★ ${esc(L(p.highlight))}</span>` : ""}${roleTags(p)}${genreTags(p, 2)}</div>
@@ -163,13 +171,21 @@
   const filters = $("#filters");
   filters.innerHTML = [["all", D.projects.length], ...D.roles.map((r) => [r, D.projects.filter((p) => p.roles.includes(r)).length])]
     .filter(([, n]) => n > 0)
-    .map(([r, n], i) => `<button class="chip ${i === 0 ? "is-active" : ""}" data-f="${esc(r)}">${esc(r === "all" ? t("filter.all") : t("role." + r))}<span class="chip__count">${n}</span></button>`)
+    .map(([r, n], i) => `<button class="chip ${i === 0 ? "is-active" : ""}" data-f="${esc(r)}" aria-pressed="${i === 0}">${esc(r === "all" ? t("filter.all") : t("role." + r))}<span class="chip__count">${n}</span></button>`)
     .join("");
   filters.addEventListener("click", (e) => {
     const c = e.target.closest(".chip"); if (!c) return;
-    filters.querySelectorAll(".chip").forEach((x) => x.classList.toggle("is-active", x === c));
-    document.querySelectorAll("[data-roles]").forEach((n) =>
-      n.classList.toggle("is-hidden", c.dataset.f !== "all" && !n.dataset.roles.split("|").includes(c.dataset.f)));
+    filters.querySelectorAll(".chip").forEach((x) => {
+      x.classList.toggle("is-active", x === c);
+      x.setAttribute("aria-pressed", x === c);
+    });
+    let shown = 0;
+    document.querySelectorAll("[data-roles]").forEach((n) => {
+      const hide = c.dataset.f !== "all" && !n.dataset.roles.split("|").includes(c.dataset.f);
+      n.classList.toggle("is-hidden", hide);
+      if (!hide) shown++;
+    });
+    $("#filterStatus").textContent = `${shown} ${t("filter.count")}`;
   });
 
   /* ---------- Art koleksiyonları ---------- */
@@ -205,7 +221,7 @@
   $("#profileName").textContent = P.name;
   $("#profileMeta").textContent = L(P.title);
   $("#profileFacts").innerHTML = (P.facts || []).map(([k, v]) => `<div><dt>${esc(L(k))}</dt><dd>${esc(L(v))}</dd></div>`).join("");
-  $("#profileAbout").innerHTML = [P.intro, ...P.about].map((x) => `<p>${esc(L(x))}</p>`).join("");
+  $("#profileAbout").innerHTML = P.about.map((x) => `<p>${esc(L(x))}</p>`).join("");
   $("#skills").innerHTML = P.skills.map((g) => `
     <div class="skill-group"><h3>${esc(L(g.name))}<span>${String(g.items.length).padStart(2, "0")}</span></h3>
       <ul>${g.items.map((s) => `<li>${esc(L(s))}</li>`).join("")}</ul></div>`).join("");
@@ -213,13 +229,24 @@
   /* ---------- İletişim ---------- */
   const K = P.links;
   const mail = $("#contactMail");
-  mail.href = `mailto:${K.email}`; mail.textContent = K.email;
+  const [user, domain] = K.email.split("@");
+  mail.innerHTML = `${esc(user)}<wbr>@${esc(domain)}`;
   $("#contactSend").href = `mailto:${K.email}`;
   const copyBtn = $("#contactCopy");
+  const copyStatus = $("#copyStatus");
   copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(K.email); } catch { return; }
-    copyBtn.textContent = t("contact.copied");
-    setTimeout(() => { copyBtn.textContent = t("contact.copy"); }, 2000);
+    let msg = t("contact.copied");
+    try { await navigator.clipboard.writeText(K.email); }
+    catch {
+      const r = document.createRange(); r.selectNodeContents(mail);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      msg = t("contact.copyfail");
+    }
+    copyStatus.textContent = msg;
+    if (msg === t("contact.copied")) {
+      copyBtn.textContent = msg;
+      setTimeout(() => { copyBtn.textContent = t("contact.copy"); copyStatus.textContent = ""; }, 2000);
+    }
   });
   const contact = [
     K.itch && ["itch.io", K.itch, t("contact.games")],
@@ -239,7 +266,8 @@
   const closeBtn = () => `<button class="modal__close" data-close aria-label="${esc(t("close"))}">×</button>`;
   const ytEmbed = (url) => { const m = url.match(/(?:youtu\.be\/|v=)([\w-]{11})/); return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : url; };
 
-  function openProject(id) {
+  let opener = null;
+  function openProject(id, push = true) {
     const p = D.projects.find((x) => x.id === id); if (!p) return;
     const l = p.links || {};
     const title = L(p.title);
@@ -250,11 +278,13 @@
     body.innerHTML = `${closeBtn()}
       <div class="proj__hero">${cover(p)}</div>
       <div class="proj__body">
-        <div>
+        <div class="proj__head">
           <p class="eyebrow">${meta(p.status, p.year)}</p>
           <h2 class="proj__title" id="modalTitle" lang="en">${esc(title)}</h2>
           <p class="proj__tagline">${esc(L(p.tagline))}</p>
           <div class="tags">${roleTags(p)}${genreTags(p)}</div>
+        </div>
+        <div class="proj__rest">
 
           <h3 class="proj__h">${esc(t("m.about"))}</h3>
           <p class="muted">${esc(L(p.description))}</p>
@@ -267,9 +297,13 @@
           ${p.video ? `<h3 class="proj__h">${esc(t("m.video"))}</h3><iframe class="proj__video" src="${esc(ytEmbed(p.video))}" title="${esc(title)} video" allowfullscreen loading="lazy"></iframe>` : ""}
 
           ${p.screens?.length ? `<h3 class="proj__h">${esc(t("m.shots"))}</h3>
-          <div class="proj__gallery">${p.screens.map((s, i) => `
-            <button class="tile" data-shot="${esc(p.id)}" data-i="${i}" aria-label="${esc(t("m.shot"))} ${i + 1}">
-              <img src="${esc(s)}" alt="${esc(title)} — ${esc(t("m.shot"))} ${i + 1}" onerror="hideShot(this)" /></button>`).join("")}</div>` : ""}
+          <div class="proj__gallery">${p.screens.map((s, i) => {
+            const own = typeof s === "object" ? L(s.caption) : "";
+            const cap = own || `${t("m.shot")} ${i + 1}`;
+            return `
+            <button class="tile" data-shot="${esc(p.id)}" data-cap="${esc(own)}" aria-label="${esc(cap)}">
+              <img src="${esc(s.src ?? s)}" alt="${esc(title)} — ${esc(cap)}" onerror="hideShot(this)" /></button>`;
+          }).join("")}</div>` : ""}
         </div>
 
         <aside class="receipt">
@@ -284,16 +318,23 @@
             ${l.trailer ? `<a class="btn btn--ghost" href="${esc(l.trailer)}" target="_blank" rel="noopener">${esc(t("m.trailer"))}</a>` : ""}
             ${l.source ? `<a class="btn btn--ghost" href="${esc(l.source)}" target="_blank" rel="noopener">${esc(t("m.source"))}</a>` : ""}
           </div>
+          <a class="receipt__contact" href="mailto:${esc(P.links.email)}">${esc(t("r.contact"))}</a>
           <p class="receipt__thanks">${esc(t("r.thanks"))}</p>
           <div class="receipt__barcode" aria-hidden="true"></div>
         </aside>
       </div>`;
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
-    if (location.hash !== "#" + p.id) history.replaceState(null, "", location.pathname + location.search + "#" + p.id);
+    if (location.hash !== "#" + p.id) history[push ? "pushState" : "replaceState"]({ modal: true }, "", location.pathname + location.search + "#" + p.id);
   }
   modal.addEventListener("close", () => {
-    if (D.projects.some((p) => "#" + p.id === location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    const id = location.hash.slice(1);
+    if (D.projects.some((p) => p.id === id)) {
+      if (history.state?.modal) history.back();
+      else history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (!opener) document.querySelector(`.project__actions [data-open="${CSS.escape(id)}"]`)?.focus();
+    opener = null;
   });
   modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest("[data-close]")) modal.close(); });
 
@@ -319,10 +360,17 @@
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
+  let swipeX = null;
+  lb.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") swipeX = e.clientX; });
+  lb.addEventListener("pointerup", (e) => {
+    if (swipeX === null) return;
+    const dx = e.clientX - swipeX; swipeX = null;
+    if (Math.abs(dx) > 50 && lbItems.length > 1) step(dx < 0 ? 1 : -1);
+  });
 
   document.addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]");
-    if (o) return openProject(o.dataset.open);
+    if (o) { opener = o; return openProject(o.dataset.open); }
     const a = e.target.closest("[data-art]");
     if (a) {
       const col = D.art.find((c) => c.id === a.dataset.art);
@@ -332,7 +380,7 @@
     if (s) {
       const p = D.projects.find((x) => x.id === s.dataset.shot);
       const shown = [...s.parentNode.querySelectorAll("[data-shot]")];
-      openLightbox(shown.map((b) => ({ src: b.querySelector("img").src, title: L(p.title) })), shown.indexOf(s));
+      openLightbox(shown.map((b) => ({ src: b.querySelector("img").src, caption: b.dataset.cap, title: L(p.title) })), shown.indexOf(s));
     }
   });
 
@@ -344,8 +392,13 @@
   };
 
   // Paylaşılabilir proje linki: site.com/?lang=en#robutton
-  const fromHash = location.hash.slice(1);
-  if (D.projects.some((p) => p.id === fromHash)) openProject(fromHash);
+  const syncHash = () => {
+    const id = location.hash.slice(1);
+    if (D.projects.some((p) => p.id === id)) openProject(id, false);
+    else if (modal.open) modal.close();
+  };
+  syncHash();
+  window.addEventListener("hashchange", syncHash);
 
   /* ---------- Aktif menü vurgusu ---------- */
   const links = [...document.querySelectorAll(".nav a")];
