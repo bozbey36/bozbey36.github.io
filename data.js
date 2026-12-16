@@ -11,7 +11,7 @@ window.PORTFOLIO = {
     title: "Game Developer & Designer",
     subtitle: "Unity · Pixel Art · 3D",
     available: true, // "İş tekliflerine açık" rozeti
-    avatar: "assets/profile.jpg",
+    avatar: "assets/profile.jpg?v=2",
     intro: {
       tr: "Unity ile oyun geliştiren, oyun tasarımı yapan ve art tarafında da üreten bir geliştiriciyim. Kod yazarken de çizerken de aynı soruyu soruyorum: bu, oyuncuya iyi hissettiriyor mu?",
       en: "I build games in Unity, design them, and make art for them too. Whether I'm writing code or drawing, I ask the same question: does this feel good to the player?"
